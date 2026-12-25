@@ -1,21 +1,30 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>film log</title><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png">
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="film log"><meta name="theme-color" content="#FC9BA2">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="film log"><meta name="theme-color" content="#F7C9D0">
 <style>
-:root{--bg:#FC9BA2;--paper:#FEE4DC;--ink:#655B5C;--line:1px dotted var(--ink)}
+:root{--bg:#F7C9D0;--card:#FFFBFA;--ink:#5B5254;--edge:#D4CDCE;--accent:#E5758C;--soft:#FDE9EC;--line:1px dotted var(--edge);--font:"MS Gothic","BIZ UDGothic",monospace}
 *{box-sizing:border-box;outline:none;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "MS Gothic","BIZ UDGothic",monospace;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
-#app{max-width:640px;margin:auto;padding:10px}
-section,dialog{background:var(--paper);border:var(--line);padding:12px;margin-bottom:10px;color:var(--ink)}dialog{width:min(560px,94vw);max-height:92vh}::backdrop{background:#0004}
-button,input,select,textarea{font:inherit;color:inherit;background:var(--paper);border:var(--line);padding:5px 10px;margin:3px 0;max-width:100%}
-textarea{width:100%;min-height:70px}dialog input:not([type=checkbox]),dialog select{width:100%}button{cursor:pointer}button[aria-pressed=true]{background:var(--bg)}
-header{display:flex;gap:6px;margin-bottom:6px}header input{flex:1;min-width:0}.gear{background:none;border:0;color:#E8848D;font-size:24px}
-nav{display:flex;gap:4px;margin-bottom:10px}nav button{flex:1;padding:6px 2px}
-.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.row input{flex:1}.wide{display:block;width:100%;text-align:left;margin-bottom:6px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:10px}.tile{padding:3px;text-align:left;width:100%}.tile img,.ph{width:100%;aspect-ratio:2/3;object-fit:cover;display:block;background:var(--bg)}.ph{display:flex;align-items:center;justify-content:center;padding:4px;text-align:center;font-size:12px}.tile small{display:block;font-size:11px;line-height:1.3;overflow-wrap:anywhere}
-.big{display:block;width:60%;margin:0 auto 8px;padding:3px}.big img{width:100%;display:block}.ent{margin:4px 0}
-#t{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--paper);border:var(--line);padding:8px 14px;z-index:9}
-h1,h3{margin:0 0 8px}nav button{font-size:13px}.five{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.five .tile small{font-size:10px}.rev{cursor:pointer}.rev p{white-space:pre-wrap;margin:6px 0 0}
-</style></head><body><div id="app"></div><div id="t" hidden></div><dialog id="d"></dialog>
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--font);padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+#app{max-width:640px;margin:auto;padding:12px 12px 96px}
+section,dialog{background:var(--card);border:var(--line);border-radius:18px;padding:14px;margin-bottom:12px;color:var(--ink)}
+dialog{width:min(560px,94vw);max-height:92vh}::backdrop{background:#5b2a3a55;backdrop-filter:blur(2px)}
+button,input,select,textarea{font:inherit;color:inherit;background:var(--card);border:var(--line);border-radius:12px;padding:8px 12px;margin:3px 0;max-width:100%}
+textarea{width:100%;min-height:76px}dialog input:not([type=checkbox]),dialog select{width:100%}button{cursor:pointer}button:active{transform:scale(.97)}
+button[aria-pressed=true]{background:var(--accent);color:#fff;border-color:var(--accent)}
+header{display:flex;gap:8px;margin-bottom:8px;align-items:center}header input{flex:1;min-width:0;border-radius:20px}.gear{background:none;border:0;color:#D98C9A;font-size:26px;padding:4px 6px}
+nav{display:flex;gap:2px;margin-bottom:12px;background:#ffffff80;padding:4px;border-radius:16px}nav button{flex:1;padding:7px 0;border:0;background:none;border-radius:12px;font-size:13px}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.row input{flex:1}.wide{display:block;width:100%;text-align:left;margin:6px 0}
+.grid{margin-top:12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:12px 10px}
+.tile{padding:0;border:0;background:none;text-align:left;width:100%;border-radius:0}.tile img,.ph{width:100%;aspect-ratio:2/3;object-fit:cover;display:block;border-radius:10px;border:var(--line);background:var(--soft)}
+.ph{display:flex;align-items:center;justify-content:center;padding:6px;text-align:center;font-size:12px}.tile small{display:block;font-size:11px;line-height:1.35;overflow-wrap:anywhere;margin-top:3px}
+.tile small+small{color:var(--accent)}.big{display:block;width:60%;margin:0 auto 10px;padding:3px}.big img{width:100%;display:block;border-radius:10px}.ent{margin:4px 0}
+#fab{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));width:58px;height:58px;border-radius:50%;background:var(--accent);color:#fff;border:0;font-size:32px;line-height:1;padding:0;box-shadow:0 6px 18px #b0405a55;z-index:6}#fab[hidden]{display:none}
+#t{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:var(--card);border:var(--line);border-radius:20px;padding:8px 16px;z-index:9}
+h1,h3{margin:0 0 8px}.five{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.five .tile small{font-size:10px}.rev{cursor:pointer}.rev p{white-space:pre-wrap;margin:6px 0 0}
+.shead{display:flex;gap:12px;align-items:center}.shead img{width:64px;border-radius:8px}.shead small{display:block}
+.acts{display:flex;gap:8px;margin:14px 0 6px}.act{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 4px;border-radius:16px;border:0;background:#f4eeee;color:#a39a9b}.act.on{color:var(--accent);background:var(--soft)}.act.on .heart svg{fill:currentColor}
+.rate{text-align:center;margin:6px 0 10px}.star{position:relative;display:inline-block;font-size:38px;line-height:1.1;color:#e8dfe0;cursor:pointer;padding:0 2px}.star.f{color:var(--accent)}.star.hf{background:linear-gradient(90deg,var(--accent) 50%,#e8dfe0 50%);-webkit-background-clip:text;background-clip:text;color:transparent}.star i,.star b{position:absolute;top:0;bottom:0;width:50%}.star i{left:0}.star b{right:0}
+@media(max-width:600px){dialog.sheet{margin:auto 0 0;width:100%;max-width:100%;border-radius:22px 22px 0 0}}
+</style></head><body><div id="app"></div><button id="fab" hidden aria-label="add a film">+</button><div id="t" hidden></div><dialog id="d"></dialog>
 <dialog id="m"><h3>⚜ menu</h3><section><b>import from letterboxd</b><br><small>choose all your csv files at once (diary, ratings, reviews, watched, watchlist, likes’ films.csv and your lists)</small><input id="csvs" type="file" accept=".csv" multiple><button id="imp">import</button><p id="impst"></p></section><section><b>automatic posters (TMDB)</b><br><small>paste your TMDB key here. it stays on this device only.</small><input id="tk" type="password" autocomplete="off" placeholder="TMDB key or read access token"><div class="row"><button id="tks">save key</button><button id="tall">fetch for all films</button></div><p id="tst"></p><small>This product uses the TMDB API but is not endorsed or certified by TMDB.</small></section><div class="row"><button id="exp">download backup</button><button id="out">sign out</button><button onclick="m.close()">close</button></div></dialog>
 <script src="app.js"></script></body></html>
